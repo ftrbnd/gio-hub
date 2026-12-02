@@ -74,30 +74,6 @@ export function HomePage() {
 					<Row label="Bot" value={<StatusBadge ok={status.discord.configured} />} />
 				</StatusCard>
 
-				<StatusCard title="Google Calendar" icon={<BrandIcon brand="google" size={18} />}>
-					<Row label="OAuth" value={<StatusBadge ok={status.calendar.oauthConfigured} />} />
-					<Row
-						label="Account"
-						value={
-							<StatusBadge
-								ok={status.calendar.connected}
-								okLabel="Connected"
-								badLabel="Not linked"
-							/>
-						}
-					/>
-					<Row
-						label="Time off calendar"
-						value={
-							<StatusBadge
-								ok={status.calendar.timeOffCalendarConfigured}
-								okLabel="Set"
-								badLabel="Missing"
-							/>
-						}
-					/>
-				</StatusCard>
-
 				<StatusCard
 					title="Film"
 					icon={

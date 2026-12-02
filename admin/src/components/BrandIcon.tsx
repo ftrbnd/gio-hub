@@ -2,7 +2,6 @@ import {
 	siAnthropic,
 	siCloudinary,
 	siDiscord,
-	siGoogle,
 	siInstagram,
 	siSpotify,
 	siTicktick,
@@ -14,7 +13,6 @@ const brands = {
 	ticktick: siTicktick,
 	cloudinary: siCloudinary,
 	anthropic: siAnthropic,
-	google: siGoogle,
 	instagram: siInstagram,
 } as const;
 
