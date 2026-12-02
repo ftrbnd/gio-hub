@@ -18,7 +18,7 @@ export function createApp() {
 
 	app.use(express.static(path.join(process.cwd(), 'public')));
 
-	// Unmatched GETs are client-side routes (e.g. /spotify, /time-off).
+	// Unmatched GETs are client-side routes (e.g. /spotify, /photos).
 	app.get('*', (_req, res) => {
 		res.sendFile(spaIndex);
 	});

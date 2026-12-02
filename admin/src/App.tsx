@@ -4,7 +4,6 @@ import { LoginPage } from './pages/LoginPage';
 import { HomePage } from './pages/HomePage';
 import { SpotifyPage } from './pages/SpotifyPage';
 import { TickTickPage } from './pages/TickTickPage';
-import { TimeOffPage } from './pages/TimeOffPage';
 import { DiscordPage } from './pages/DiscordPage';
 import { PhotosPage } from './pages/PhotosPage';
 import { InstagramPage } from './pages/InstagramPage';
@@ -35,7 +34,6 @@ export function App() {
 					<Route index element={<HomePage />} />
 					<Route path="spotify" element={<SpotifyPage />} />
 					<Route path="ticktick" element={<TickTickPage />} />
-					<Route path="time-off" element={<TimeOffPage />} />
 					<Route path="discord" element={<DiscordPage />} />
 					<Route path="photos" element={<PhotosPage />} />
 					<Route path="instagram" element={<InstagramPage />} />

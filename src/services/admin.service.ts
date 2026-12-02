@@ -1,5 +1,4 @@
 import { redis } from '@/config/redis';
-import * as googleCalendarService from '@/services/googleCalendar.service';
 import * as spotifyService from '@/services/spotify.service';
 import * as ticktickService from '@/services/ticktick.service';
 
@@ -21,7 +20,6 @@ export type AdminStatus = {
 		connected: boolean;
 		reminderEnabled: boolean;
 		projectIdConfigured: boolean;
-		timeOffProjectIdConfigured: boolean;
 	};
 	discord: {
 		configured: boolean;
@@ -34,26 +32,17 @@ export type AdminStatus = {
 		configured: boolean;
 		adminEmailConfigured: boolean;
 	};
-	calendar: {
-		oauthConfigured: boolean;
-		connected: boolean;
-		timeOffCalendarConfigured: boolean;
-	};
 };
 
 export async function getStatus(): Promise<AdminStatus> {
 	const monthKey = spotifyService.currentMonthKey();
-	const [spotifyRefresh, ticktickToken, reminderEnabled, playlistId, calendarRefresh] =
+	const [spotifyRefresh, ticktickToken, reminderEnabled, playlistId] =
 		await Promise.all([
 			spotifyService.getRefreshToken(),
 			ticktickService.getAccessToken(),
 			ticktickService.isReminderEnabled(),
 			redis.get<string>(`spotify:playlist:${monthKey}`),
-			googleCalendarService.getRefreshToken(),
 		]);
-
-	const timeOffProjectConfigured =
-		envConfigured('TICKTICK_TIME_OFF_PROJECT_ID') || envConfigured('TICKTICK_PROJECT_ID');
 
 	return {
 		spotify: {
@@ -75,7 +64,6 @@ export async function getStatus(): Promise<AdminStatus> {
 			connected: Boolean(ticktickToken),
 			reminderEnabled,
 			projectIdConfigured: envConfigured('TICKTICK_PROJECT_ID'),
-			timeOffProjectIdConfigured: timeOffProjectConfigured,
 		},
 		discord: {
 			configured:
@@ -92,14 +80,6 @@ export async function getStatus(): Promise<AdminStatus> {
 				envConfigured('GOOGLE_REDIRECT_URI') &&
 				envConfigured('SESSION_SECRET'),
 			adminEmailConfigured: envConfigured('ADMIN_GOOGLE_EMAIL'),
-		},
-		calendar: {
-			oauthConfigured:
-				envConfigured('GOOGLE_CLIENT_ID') &&
-				envConfigured('GOOGLE_CLIENT_SECRET') &&
-				envConfigured('GOOGLE_CALENDAR_REDIRECT_URI'),
-			connected: Boolean(calendarRefresh),
-			timeOffCalendarConfigured: envConfigured('GOOGLE_TIME_OFF_CALENDAR_ID'),
 		},
 	};
 }

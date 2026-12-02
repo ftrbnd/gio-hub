@@ -78,8 +78,7 @@ export function TickTickPage() {
 							Projects
 						</Text>
 						<Text size="sm" c="dimmed">
-							Copy an id into <Code>TICKTICK_PROJECT_ID</Code> or{' '}
-							<Code>TICKTICK_TIME_OFF_PROJECT_ID</Code>
+							Copy an id into <Code>TICKTICK_PROJECT_ID</Code>
 						</Text>
 					</div>
 					<Button
